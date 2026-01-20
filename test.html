@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GitHub Contributors</title>
+</head>
+
+<body>
+    <h1>Contributors</h1>
+    <ul id="contributors"></ul>
+
+    <script>
+        fetch("http://127.0.0.1:5000/contributors")
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById("contributors");
+                data.forEach(user => {
+                    const li = document.createElement("li");
+                    li.textContent = `${user.login} (${user.contributions} commits)`;
+                    list.appendChild(li);
+                });
+            });
+    </script>
+</body>
+
+</html>
